@@ -78,7 +78,7 @@ const   SITE = {
     {
       id: "projects",
       icon: "🚀",
-      label: "项目",
+      label: "AI项目",
       items: [
         {
           title: "AndroidPadNaviDemo",
@@ -124,33 +124,6 @@ const   SITE = {
               <li>Docker 容器内构建，Chromium 147（Cromite）镜像</li>
               <li>界面沿用轻舟风格（品牌色 #5046E5）</li>
             </ul>
-          `
-        }
-      ]
-    },
-    {
-      id: "links",
-      icon: "🔗",
-      label: "链接",
-      items: [
-        {
-          title: "GitHub",
-          desc: "github.com/qingpeiyu",
-          body: `
-            <p>我的 GitHub：<a href="https://github.com/qingpeiyu" target="_blank">github.com/qingpeiyu</a></p>
-            <p>本站也部署在 GitHub Pages 上，源码即仓库本身。</p>
-          `
-        },
-        {
-          title: "本站说明",
-          desc: "Jekyll 构建，GitHub Pages 托管",
-          body: `
-            <p>本站使用 Jekyll 构建，本地预览命令：</p>
-            <ul>
-              <li>bundle install</li>
-              <li>bundle exec jekyll serve</li>
-            </ul>
-            <p>然后访问 http://localhost:4000。</p>
           `
         }
       ]
