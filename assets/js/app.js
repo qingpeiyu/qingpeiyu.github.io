@@ -12,8 +12,20 @@
     return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())}`;
   }
 
-  const noteMenus = (typeof NOTES_DATA !== "undefined" ? NOTES_DATA : []).map(
-    (nb, i) => ({
+  // 笔记本按名称中的编号从小到大排序，无编号的排后面
+  function notebookOrder(name) {
+    const m = name.match(/【(\d+)】/) || name.match(/^(\d+)/);
+    return m ? parseInt(m[1], 10) : Number.MAX_SAFE_INTEGER;
+  }
+
+  const noteMenus = (typeof NOTES_DATA !== "undefined" ? NOTES_DATA : [])
+    .slice()
+    .sort((a, b) => {
+      const oa = notebookOrder(a.name);
+      const ob = notebookOrder(b.name);
+      return oa === ob ? 0 : oa - ob;
+    })
+    .map((nb, i) => ({
       id: "nb-" + i,
       icon: "📓",
       label: nb.name,
