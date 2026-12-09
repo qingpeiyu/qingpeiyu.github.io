@@ -38,19 +38,67 @@
     })
   );
 
+  // 12 个笔记本归入可折叠的「技术笔记」分组
+  const notesGroup = {
+    id: "notes-group",
+    icon: "📓",
+    label: "技术笔记",
+    children: noteMenus,
+  };
+
   const menus = [
     ...SITE.menus.slice(0, 2),      // 简介、项目
-    ...noteMenus,                    // 笔记本
+    notesGroup,                      // 技术笔记（折叠）
     ...SITE.menus.slice(2),          // 链接
   ];
 
   let currentMenu = menus[0];
   let currentItem = null;
+  let notesExpanded = false;
 
   function renderMenu() {
     menuEl.innerHTML = "";
     menus.forEach((m) => {
       const li = document.createElement("li");
+
+      // 可折叠分组
+      if (m.children) {
+        const activeInGroup = m.children.some((c) => c.id === currentMenu.id);
+        li.classList.add("menu-group");
+        if (notesExpanded) li.classList.add("expanded");
+        if (activeInGroup) li.classList.add("active");
+        li.innerHTML = `
+          <span class="icon">${m.icon}</span>
+          <span class="label">${m.label}</span>
+          <span class="arrow">${notesExpanded ? "▾" : "▸"}</span>
+        `;
+        li.addEventListener("click", () => {
+          notesExpanded = !notesExpanded;
+          renderMenu();
+        });
+        menuEl.appendChild(li);
+
+        // 展开时渲染子项
+        if (notesExpanded) {
+          m.children.forEach((c) => {
+            const sub = document.createElement("li");
+            sub.classList.add("sub-item");
+            if (c.id === currentMenu.id) sub.classList.add("active");
+            sub.innerHTML = `<span class="label">${c.label}</span>`;
+            sub.addEventListener("click", () => {
+              currentMenu = c;
+              currentItem = null;
+              renderMenu();
+              renderList();
+              renderDetail();
+            });
+            menuEl.appendChild(sub);
+          });
+        }
+        return;
+      }
+
+      // 普通菜单项
       if (m.id === currentMenu.id) li.classList.add("active");
       li.innerHTML = `<span class="icon">${m.icon}</span><span class="label">${m.label}</span>`;
       li.addEventListener("click", () => {
