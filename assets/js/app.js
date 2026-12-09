@@ -5,12 +5,39 @@
   const itemListEl = document.getElementById("item-list");
   const detailPaneEl = document.getElementById("detail-pane");
 
-  let currentMenu = SITE.menus[0];
+  // 菜单 = 简介/项目 + 印象笔记迁移的笔记本 + 链接
+  function fmtDate(ts) {
+    const d = new Date(ts * 1000);
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())}`;
+  }
+
+  const noteMenus = (typeof NOTES_DATA !== "undefined" ? NOTES_DATA : []).map(
+    (nb, i) => ({
+      id: "nb-" + i,
+      icon: "📓",
+      label: nb.name,
+      items: nb.notes.map((n) => ({
+        title: n.title,
+        desc: `${fmtDate(n.created)} ${n.desc}`,
+        body: n.html,
+        date: n.created,
+      })),
+    })
+  );
+
+  const menus = [
+    ...SITE.menus.slice(0, 2),      // 简介、项目
+    ...noteMenus,                    // 笔记本
+    ...SITE.menus.slice(2),          // 链接
+  ];
+
+  let currentMenu = menus[0];
   let currentItem = null;
 
   function renderMenu() {
     menuEl.innerHTML = "";
-    SITE.menus.forEach((m) => {
+    menus.forEach((m) => {
       const li = document.createElement("li");
       if (m.id === currentMenu.id) li.classList.add("active");
       li.innerHTML = `<span class="icon">${m.icon}</span><span class="label">${m.label}</span>`;
@@ -56,7 +83,7 @@
     }
     detailPaneEl.innerHTML = `
       <h1 class="detail-title">${currentItem.title}</h1>
-      <div class="detail-meta">${currentItem.desc}</div>
+      <div class="detail-meta">${currentItem.date ? fmtDate(currentItem.date) : currentItem.desc}</div>
       <div class="detail-body">${currentItem.body}</div>
     `;
   }

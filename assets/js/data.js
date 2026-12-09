@@ -84,39 +84,6 @@ const SITE = {
       ]
     },
     {
-      id: "notes",
-      icon: "📝",
-      label: "笔记",
-      items: [
-        {
-          title: "Fragment 导航框架设计心得",
-          desc: "最小 API 面、合并相似方法",
-          body: `
-            <p>设计导航框架时倾向最小 API 面：用 type / enum 参数合并相似方法，而不是暴露一堆入口。</p>
-            <h3>原则</h3>
-            <ul>
-              <li>API 越少越好，一个 enum 参数顶三个方法</li>
-              <li>发现更简单的方案，主动重构、移除多余组件</li>
-              <li>生命周期与事件系统要成对出现</li>
-            </ul>
-          `
-        },
-        {
-          title: "Chromium 源码编译记录",
-          desc: "Docker + Cromite 构建踩坑",
-          body: `
-            <p>在 Docker 容器里用 Chromium 147（Cromite）镜像构建浏览器的过程记录。</p>
-            <h3>要点</h3>
-            <ul>
-              <li>镜像选择与版本对应关系</li>
-              <li>构建参数（target_os、GN args）</li>
-              <li>品牌化资源替换与包名定制</li>
-            </ul>
-          `
-        }
-      ]
-    },
-    {
       id: "links",
       icon: "🔗",
       label: "链接",
